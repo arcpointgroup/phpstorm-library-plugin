@@ -6,20 +6,26 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WORKDIR=$(mktemp -d)
 trap 'rm -rf "$WORKDIR"' EXIT
 
-cd "$ROOT/plugin"
+PACKAGE="$WORKDIR/package"
+ARCHIVE="$WORKDIR/phpstorm-swephp-plugin.jar"
 
-xmllint --noout META-INF/plugin.xml
+mkdir -p "$PACKAGE/META-INF" "$PACKAGE/swephp"
 
-zip -X "$WORKDIR/phpstorm-swephp-plugin.jar" \
-    META-INF/ \
-    META-INF/plugin.xml \
-    swephp/ \
-    swephp/constants.stub.php \
-    swephp/swisseph3.stub.php \
-    swephp/swisseph3_context.stub.php
+xmllint --noout "$ROOT/plugin/META-INF/plugin.xml"
 
-unzip -t "$WORKDIR/phpstorm-swephp-plugin.jar"
+cp "$ROOT/plugin/META-INF/plugin.xml" "$PACKAGE/META-INF/"
+cp "$ROOT/LICENSE" "$PACKAGE/META-INF/LICENSE"
 
-cp "$WORKDIR/phpstorm-swephp-plugin.jar" .
+cp "$ROOT/plugin/swephp/constants.stub.php" "$PACKAGE/swephp/"
+cp "$ROOT/plugin/swephp/swisseph3.stub.php" "$PACKAGE/swephp/"
+cp "$ROOT/plugin/swephp/swisseph3_context.stub.php" "$PACKAGE/swephp/"
+
+cd "$PACKAGE"
+
+zip -X -r "$ARCHIVE" META-INF swephp
+
+unzip -t "$ARCHIVE"
+
+cp "$ARCHIVE" "$ROOT/plugin/"
 
 echo "[ OK ] Plugin built successfully."

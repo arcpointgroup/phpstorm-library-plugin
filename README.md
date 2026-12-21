@@ -1,36 +1,103 @@
 # phpstorm-swephp-plugin
 
-Adds IDE support to PhpStorm for the Swiss Ephemeris PHP extension which is found here:
+Adds IDE support to PhpStorm for the official Swiss Ephemeris 3 PHP extension:
 
-https://github.com/cyjoelchen/php-sweph
+https://github.com/aloistr/swisseph3-php
 
-### Installation:
-- [Download the JAR file.](https://github.com/arcpointgroup/phpstorm-library-plugin/raw/master/plugin/phpstorm-swephp-plugin.jar)
-- Open PhpStorm and install a plugin from disk, selecting the downloaded JAR.
-- Restart PhpStorm.
+The plugin provides code completion, constant definitions, function signatures
+and support for the `Swisseph3\Context` class.
 
-You will see the stub file in your Project window:
+## Compatibility
 
-![](external-libraries.png)
+- Swiss Ephemeris 3.02.00
+- Swiss Ephemeris PHP extension 3.2.1
+- PHP 8.6.1
+- PhpStorm 2026.3
 
-When coding, you will see auto-complete suggestions from PhpStorm:
+Earlier PhpStorm versions have not been tested.
 
-![](phpstorm-swephp.png)
+## Installation
 
-### Updates:
+- Download the [plugin JAR](plugin/phpstorm-swephp-plugin.jar).
+- Open PhpStorm and select Settings → Plugins.
+- Select Install Plugin from Disk.
+- Restart PhpStorm if required.
 
-A stub file is maintained in the extension's repository.
-All SE library updates should be made to that file which can then be copied into this repository as needed*.
+You will see the stub files under External Libraries.
 
-__* The constant definitions in this plugin are not supported by the core PHP file `gen_stub.php`
-which is used to generate the arginfo header files required by the extension.
-Changes to the extension's stub file must be manually applied to this plugin's stub (vs. copy-replace).__
+### Remote Development
 
-Don't forget to update the release support in `plugin.xml`.
+When using JetBrains Remote Development, install the plugin on the
+backend by selecting:
 
-To turn these files into a plugin:
+Settings → Plugins → Install Plugin from Disk (on Backend)
 
+Installation on the frontend is not required.
+
+### Manual updates
+
+Since PhpStorm 2026.3, plugins installed from disk may display a
+"Cannot update plugin" warning.
+
+This does not affect plugin functionality. To update the plugin,
+download the latest JAR file and install it again from disk.
+
+## Updates
+
+Build the official Swiss Ephemeris PHP extension first.
+
+To update the PHP stubs and generate the plugin:
+
+```bash
+tools/update-stubs.sh /path/to/swisseph3-php &&
+tools/build-plugin.sh
 ```
-cd plugin
-zip -r phpstorm-swephp-plugin.jar *
-```
+
+Replace `/path/to/swisseph3-php` with the actual path to the
+compiled PHP extension source directory.
+
+The update script:
+
+- Generates constants directly from the compiled PHP extension.
+- Imports the original function and context stubs.
+- Validates PHP syntax.
+- Compares the API declarations against the compiled extension.
+- Updates the plugin stubs only after successful validation.
+
+The build script creates and validates the plugin JAR.
+
+Update the version and release notes in `plugin/META-INF/plugin.xml`
+when preparing a new release.
+
+## Validation
+
+The plugin stubs have been validated against Swiss Ephemeris 3.02.00
+and PHP extension 3.2.1.
+
+| Component | Validated declarations |
+|---|---:|
+| Constants | 325 |
+| Global functions | 103 |
+| Context methods | 76 |
+| **Total** | **504** |
+
+All API comparisons passed.
+
+The plugin has been successfully tested with PhpStorm 2026.3
+in both local and Remote Development environments.
+
+## License
+
+This plugin is licensed under the [Apache License 2.0](LICENSE).
+
+The PHP stubs are based on the official Swiss Ephemeris 3 PHP
+extension maintained by Astrodienst.
+
+Astrodienst granted permission on December 20, 2026, to make
+the PHP stubs and their generated derivatives additionally
+available under the Apache License 2.0.
+
+The licensing of the Swiss Ephemeris library and its PHP
+extension remains unchanged.
+
+This plugin contains no Swiss Ephemeris calculation code.

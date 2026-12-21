@@ -21,6 +21,13 @@ test -f "$MODULE"
 cp "$SOURCE/swisseph3.stub.php" "$WORKDIR/"
 cp "$SOURCE/swisseph3_context.stub.php" "$WORKDIR/"
 
+# Apply the additional Apache 2.0 license to the IDE stub copies.
+perl -0pi -e '
+    s{\A<\?php(\r?\n)}{<?php$1// SPDX-License-Identifier: Apache-2.0$1}
+    unless /SPDX-License-Identifier: Apache-2\.0/
+' "$WORKDIR/swisseph3.stub.php" \
+  "$WORKDIR/swisseph3_context.stub.php"
+
 # Normalize required nullable starname parameters.
 perl -0pi -e '
     s/(\bfunction\s+(?:swe_)?rise_trans(?:_true_hor)?\s*\([^)]*?\?string\s+\$starname)\s*=\s*null\b/$1/g

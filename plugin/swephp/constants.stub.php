@@ -1,5 +1,7 @@
 <?php
 
+// SPDX-License-Identifier: Apache-2.0
+
 /**
  * Swiss Ephemeris constants for PhpStorm.
  * Swiss Ephemeris version: 3.02.00

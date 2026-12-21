@@ -14,7 +14,7 @@ ini_set('serialize_precision', '-1');
 
 ksort($constants, SORT_STRING);
 
-echo "<?php\n\n";
+echo "<?php\n\n// SPDX-License-Identifier: Apache-2.0\n\n";
 echo "/**\n";
 echo " * Swiss Ephemeris constants for PhpStorm.\n";
 echo " * Swiss Ephemeris version: " . swe_version() . "\n";
