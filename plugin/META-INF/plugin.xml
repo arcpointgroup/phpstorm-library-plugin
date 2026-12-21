@@ -1,17 +1,28 @@
 <idea-plugin version="2">
   <id>me.arcpointgroup.idea.plugin.swephp</id>
   <name>Swiss Ephemeris</name>
-  <version>0.5</version>
+  <version>0.6</version>
   <vendor email="admin@arcpointgroup.com" url="https://arcpointgroup.com/">Arc Point Group</vendor>
 
   <description><![CDATA[
-    Provides IDE support for the Swiss Ephemeris PHP extension.
+    Provides IDE support for the Swiss Ephemeris 3 PHP extension.
 
     The Swiss Ephemeris PHP extension can be found here:
-    https://github.com/cyjoelchen/php-sweph
+    https://github.com/aloistr/swisseph3-php
   ]]></description>
 
   <change-notes><![CDATA[
+    <h3>0.6</h3>
+    <ul>
+      <li>Support for Swiss Ephemeris 3.02.00.</li>
+      <li>Support for the official Astrodienst PHP extension 3.2.1.</li>
+      <li>325 automatically generated constants.</li>
+      <li>103 global PHP functions.</li>
+      <li>Support for Swisseph3\Context with 76 methods.</li>
+      <li>Automated API validation against the compiled PHP extension.</li>
+      <li>PHP 8.6 compatibility of the PHP stubs.</li>
+    </ul>
+
     <h3>0.5</h3>
     <ul>
       <li>Syntax fixes for constant definitions (thank you to @AstroSign-Dev).</li>
@@ -36,13 +47,16 @@
     <ul>
       <li>Initial support of extension tagged @ 4.0.5.</li>
     </ul>
-  ]]>
-  </change-notes>
+  ]]></change-notes>
 
-  <idea-version since-build="163.3984"/>
+  <idea-version since-build="263"/>
 
   <depends>com.intellij.modules.platform</depends>
   <depends>com.jetbrains.php</depends>
+
+  <dependencies>
+    <module name="intellij.php.backend"/>
+  </dependencies>
 
   <extensions defaultExtensionNs="com.jetbrains.php">
     <libraryRoot id="swephp" path="/swephp/" runtime="false"/>
